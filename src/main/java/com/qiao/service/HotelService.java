@@ -54,8 +54,14 @@ public class HotelService extends BaseService{
      */
     public void insert(CustomerRoomReqDTO customerRoom) {
         Room room = roomRepository.selectById(customerRoom.getRoomId());
-        if(Objects.isNull(room)){
+        if (Objects.isNull(room) ) {
             throw new BizException(ResultMsg.ERROR_Room_NO_EXIST);
+        }
+        CustomerSearchReqDTO search = new CustomerSearchReqDTO(customerRoom.getRoomId(), customerRoom.getOrderDate());
+        EntityWrapper<Custom> wrapper = this.buildWrapper(search);
+        Integer count = customerRepository.selectCount(wrapper);
+        if (!Objects.isNull(count) && count > 0 ){
+            throw new BizException(ResultMsg.ERROR_Room_In);
         }
 
         Custom custom=new Custom(room);

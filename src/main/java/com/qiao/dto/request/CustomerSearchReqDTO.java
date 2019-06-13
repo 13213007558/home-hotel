@@ -26,8 +26,9 @@ public class CustomerSearchReqDTO implements Serializable {
         this.orderDate=orderDate;
     }
 
-    public CustomerSearchReqDTO(Long hotelId,String orderDate){
-        this.hotelId=hotelId;
+
+    public CustomerSearchReqDTO(Long roomId,String orderDate){
+        this.roomId=roomId;
         this.orderDate=orderDate;
     }
 }

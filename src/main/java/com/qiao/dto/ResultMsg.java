@@ -23,8 +23,8 @@ public enum ResultMsg {
 	ERROR_Customer_In("100010","未获取到入住信息，如有疑问，请拨打电话%$%咨询详情" ),
 	ERROR_Customer("100011","您的信息不存在，请联系民宿" ),
 	ERROR_Customer_Not_Exist("100012","该用户信息不存在" ),
-	ERROR_Customer_IN("100013","该用户已经入住，不能修改信息" ),
-	;
+	ERROR_Room_In("100013","该房间已有用户" ),
+	ERROR_Customer_IN("100014","该用户已经入住，不能修改信息" ),	;
 
 	
 	public String code;
