@@ -4,6 +4,7 @@ import lombok.Data;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 
 
 @Data
@@ -13,6 +14,8 @@ public class CustomerSearchReqDTO implements Serializable {
     private String roomNum; //房间号（门上的号码）
     private String roomName;  //房间名称
     private Long hotelId; //宾馆id
+
+    private List<Long> hotelIds;
     private String customerName;  //客户姓名
     private String customerPhone; //客户手机号
     private Boolean isIn;    //是否入住（是否上传身份证照片），0:未上传，1:上传
@@ -27,8 +30,12 @@ public class CustomerSearchReqDTO implements Serializable {
     }
 
 
-    public CustomerSearchReqDTO(Long roomId,String orderDate){
-        this.roomId=roomId;
+    public CustomerSearchReqDTO(Long hotelId,String orderDate){
+        this.hotelId=hotelId;
+        this.orderDate=orderDate;
+    }
+    public CustomerSearchReqDTO(List<Long> hotelIds,String orderDate){
+        this.hotelIds=hotelIds;
         this.orderDate=orderDate;
     }
 }

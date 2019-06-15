@@ -54,6 +54,7 @@ public class BaseService {
         wrapper.eq( "is_delete", 0)
                 .eq(searchReqDTO.getCustomerPhone() != null, "customer_phone", searchReqDTO.getCustomerPhone())
                 .eq(searchReqDTO.getHotelId() != null, "hotel_id", searchReqDTO.getHotelId())
+                .in(searchReqDTO.getHotelId() != null, "hotel_id", searchReqDTO.getHotelIds())
                 .eq(searchReqDTO.getOrderDate() != null, "order_date", searchReqDTO.getOrderDate())
                ;
         return wrapper;
@@ -79,12 +80,15 @@ public class BaseService {
      */
     public HotelUser getHotelUserByToken(HttpServletRequest request) {
         String accessToken = request.getHeader("accessToken");
+        if(StringUtils.isBlank(accessToken)){
+            throw new BizException(ResultMsg.ERROR_Login);
+        }
         Claims claims = jwtUtil.parseToken(accessToken);
         BaseEntity baseEntity = new HotelUser().selectById(Long.valueOf(claims.getId()));
         if(!Objects.isNull(baseEntity)){
             return (HotelUser)baseEntity;
         }
-        return null;
+        throw new BizException(ResultMsg.ERROR_Login);
 
     }
 

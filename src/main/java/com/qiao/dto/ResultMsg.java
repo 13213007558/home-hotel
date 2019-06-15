@@ -4,6 +4,7 @@ public enum ResultMsg {
 	OK("0","ok"),
 	ERROR("800001","系统错误"),
 	ERROR_REQUEST_INFO("800002","请求参数有错误"),
+	ERROR_Login("900001","未登录"),
 	ERROR_USER_EXIST("800012", "该用户已经存在"),
 	ERROR_USER_PASSWORD_ERROR("800003", "密码错误"),
 	ERROR_JWT_TOKEN_PARSE_ERROR("800004","token签名错误"),

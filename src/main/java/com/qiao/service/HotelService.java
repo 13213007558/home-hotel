@@ -17,6 +17,7 @@ import com.qiao.repository.CustomerRepository;
 import com.qiao.repository.HotelRepository;
 import com.qiao.repository.RoomRepository;
 import com.qiao.util.Constant;
+import com.qiao.util.DateUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeanUtils;
@@ -78,7 +79,7 @@ public class HotelService extends BaseService{
      * @param customerRoom
      */
     public void update(CustomerRoomReqDTO customerRoom) {
-        Custom custom = customerRepository.selectById(customerRoom.getCustomerId());
+        Custom custom = customerRepository.selectById(customerRoom.getCustomId());
         if(Objects.isNull(custom)||custom.getIsDelete()){
             throw new BizException(ResultMsg.ERROR_Customer_Not_Exist);
         }
@@ -95,6 +96,21 @@ public class HotelService extends BaseService{
         custom.setCustomerPhone(customerRoom.getCustomerPhone());
         custom.setOrderDate(customerRoom.getOrderDate());
         custom.setModifiedOn(new Date());
+        customerRepository.updateById(custom);
+
+    }
+  /**
+     * 删除用户信息
+     */
+    public void removeCustomer(Long id) {
+        Custom custom = customerRepository.selectById(id);
+        if(Objects.isNull(custom)||custom.getIsDelete()){
+            throw new BizException(ResultMsg.ERROR_Customer_Not_Exist);
+        }
+        if(custom.getIsIn()){
+            throw new BizException(ResultMsg.ERROR_Customer_IN);
+        }
+        custom.setIsDelete(true);
         customerRepository.updateById(custom);
 
     }
@@ -117,12 +133,40 @@ public class HotelService extends BaseService{
          }).collect(Collectors.toList());
     }
     /**
+     * 获取商铺id
+     *
+     * @param hotelUserId
+     * @return
+     */
+    public List<Long> getHotelIds(Long hotelUserId) {
+        EntityWrapper<Hotel> wrapper = this.buildWrapper(new HotelSearchReqDTO(hotelUserId));
+        List<Hotel> hotels = hotelRepository.selectList(wrapper);
+         if(CollectionUtils.isEmpty(hotels)){
+             return new ArrayList<>();
+         }
+         return hotels.stream().map(Hotel::getHotelId).collect(Collectors.toList());
+    }
+    /**
      * 商家获取用户信息
      * @param hotelId
      * @return
      */
     public List<RespCustomDTO> customers(Long hotelId,String orderDate){
         EntityWrapper<Custom> wrapper = this.buildWrapper(new CustomerSearchReqDTO(hotelId, orderDate));
+        return customers(wrapper);
+
+    }
+    /**
+     * 商家获取用户信息
+     * @param hotelIds
+     * @return
+     */
+    public List<RespCustomDTO> customers(List<Long> hotelIds,String orderDate){
+        EntityWrapper<Custom> wrapper = this.buildWrapper(new CustomerSearchReqDTO(hotelIds, orderDate));
+        return customers(wrapper);
+    }
+
+    private List<RespCustomDTO> customers(EntityWrapper<Custom> wrapper){
         wrapper.orderBy("room_num");
         List<Custom> customs = customerRepository.selectList(wrapper);
         if(CollectionUtils.isEmpty(customs)){
@@ -133,7 +177,6 @@ public class HotelService extends BaseService{
             BeanUtils.copyProperties(key,dto);
             return dto;
         }).collect(Collectors.toList());
-
     }
 
 

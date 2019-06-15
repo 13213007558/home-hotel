@@ -13,7 +13,7 @@ import lombok.ToString;
 @ToString
 public class CustomerRoomReqDTO {
 
-  private Long customerId;
+  private Long customId;
   private Long roomId;  //房间id
   private String roomPassword;  //房间密码
   private String customerName;  //客户姓名

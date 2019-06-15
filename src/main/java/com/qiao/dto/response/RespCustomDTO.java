@@ -1,6 +1,7 @@
 package com.qiao.dto.response;
 
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
 
 import java.util.Date;
@@ -18,6 +19,7 @@ public class RespCustomDTO {
   private String customerPhone; //客户手机号
   private Boolean isIn;    //是否入住（是否上传身份证照片），0:未上传，1:上传
   private String orderDate;//订单日期，yyyyMMdd
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private Date inTime;  //上传照片时间
   private Boolean isSendMsg;//是否发送短信，0:未发送，1:已发送
   private String msgDetail;//短信内容
