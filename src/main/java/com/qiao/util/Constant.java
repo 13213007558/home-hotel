@@ -15,7 +15,10 @@ public class Constant {
     public static final String OPTIMUS_USER_INFO = "optimus:user:info";
     public static final String OPTIMUS_ROLE_URLS_STR = "optimus:role:urls_str";
 
-//    public static final Integer TOKEN_TTL = 10 * 60 * 1000;
+    public static final String HOTEL_ROOMS="hotel:rooms";
+
+
+    //    public static final Integer TOKEN_TTL = 10 * 60 * 1000;
     public static final Integer TOKEN_TTL = 4 * 60 * 60 * 1000;
 //    public static final Integer TOKEN_TTL = 30 * 24 * 60 * 60 * 1000;
 

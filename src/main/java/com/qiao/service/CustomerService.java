@@ -1,5 +1,6 @@
 package com.qiao.service;
 
+import com.baomidou.mybatisplus.mapper.EntityWrapper;
 import com.qiao.dto.ResultMsg;
 import com.qiao.dto.SmsDTO;
 import com.qiao.dto.request.CustomerIndentityDTO;
@@ -27,10 +28,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 import javax.annotation.Resource;
 import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -98,7 +96,7 @@ public class CustomerService extends BaseService{
      * @param customerImgs
      * @return
      */
-    public RespCustomDTO uploadImg(@RequestBody ReqCustomerImgDTO customerImgs) {
+    public RespCustomDTO uploadImg(ReqCustomerImgDTO customerImgs) {
 
         Custom custom = customerRepository.selectById(customerImgs.getCustomId());
         if(Objects.isNull(custom)){
@@ -148,5 +146,31 @@ public class CustomerService extends BaseService{
         BeanUtils.copyProperties(custom, dto);
         return dto;
     }
+
+    /**
+     * 获取用户上传图片
+     * @param customId
+     * @return
+     */
+    public List<CustomImg> getImgs(Long customId){
+        EntityWrapper<CustomImg> wrapper = buildWrapper(customId);
+        List<CustomImg> customImgs = customerImgRepository.selectList(wrapper);
+        return customImgs;
+    }
+
+    /**
+     * 获取用户上传图片
+     * @param customId
+     * @return
+     */
+    public List<String> getImgIds(Long customId){
+        EntityWrapper<CustomImg> wrapper = buildWrapper(customId);
+        List<CustomImg> customImgs = customerImgRepository.selectList(wrapper);
+        if(CollectionUtils.isEmpty(customImgs)){
+            return new ArrayList<>();
+        }
+        return customImgs.stream().map(CustomImg::getImg).collect(Collectors.toList());
+    }
+
 
 }

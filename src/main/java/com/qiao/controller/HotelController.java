@@ -1,11 +1,16 @@
 package com.qiao.controller;
 
 import com.qiao.dto.ResultData;
+import com.qiao.dto.ResultMsg;
 import com.qiao.dto.request.CustomerRoomReqDTO;
 import com.qiao.dto.response.RespCustomDTO;
 import com.qiao.dto.response.RespHotelDTO;
+import com.qiao.dto.response.RespRoomDTO;
+import com.qiao.model.CustomImg;
 import com.qiao.model.HotelUser;
+import com.qiao.service.CustomerService;
 import com.qiao.service.HotelService;
+import com.qiao.service.RoomService;
 import com.qiao.util.DateUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.StringUtils;
@@ -27,6 +32,10 @@ public class HotelController {
 
   @Autowired
   HotelService hotelService;
+  @Autowired
+  RoomService roomService;
+  @Autowired
+  CustomerService customerService;
 
   /**
    * 商家获取用户信息
@@ -63,9 +72,22 @@ public class HotelController {
    * @return
    */
   @RequestMapping(value = "/hotel/hotels", method = RequestMethod.POST)
-  public ResultData hotels(HttpServletRequest request) {
+  public ResultData<List<RespHotelDTO>> hotels(HttpServletRequest request) {
     List<RespHotelDTO> hotels = hotelService.getHotels(hotelService.getHotelUserByToken(request).getHotelUserId());
     return ResultData.ok(hotels);
+  }
+  /**
+   * 获取商铺信息
+   *
+   * @return
+   */
+  @RequestMapping(value = "/hotel/rooms", method = RequestMethod.POST)
+  public ResultData<List<RespRoomDTO>> rooms(Long hotelId) {
+    if(Objects.isNull(hotelId)){
+      return new ResultData<>(ResultMsg.ERROR_REQUEST_INFO);
+    }
+    List<RespRoomDTO> rooms = roomService.rooms(hotelId);
+    return ResultData.ok(rooms);
   }
 
   /**
@@ -102,6 +124,20 @@ public class HotelController {
   public ResultData update(@RequestBody CustomerRoomReqDTO customerRoom) {
     hotelService.update(customerRoom);
     return ResultData.OK;
+  }
+  /**
+   * 商家获取用户上传的照片
+   *
+   * @param customId
+   * @return
+   */
+  @RequestMapping(value = "/hotel/customerImgs", method = RequestMethod.POST)
+  public ResultData<List<CustomImg>> customerImgs(Long customId) {
+    if(Objects.isNull(customId)){
+      return new ResultData<>(ResultMsg.ERROR_REQUEST_INFO);
+    }
+    List<CustomImg> imgs = customerService.getImgs(customId);
+    return ResultData.ok(imgs);
   }
 
 

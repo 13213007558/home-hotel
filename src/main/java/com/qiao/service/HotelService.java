@@ -120,6 +120,7 @@ public class HotelService extends BaseService{
      * @param hotelUserId
      * @return
      */
+
     public List<RespHotelDTO> getHotels(Long hotelUserId) {
         EntityWrapper<Hotel> wrapper = this.buildWrapper(new HotelSearchReqDTO(hotelUserId));
         List<Hotel> hotels = hotelRepository.selectList(wrapper);

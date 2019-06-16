@@ -13,13 +13,13 @@ public class QiniuController {
     private QiniuConfig qiniuConfig;
 
 
-    @GetMapping("/common/qiniu/{bucket}/uptoken")
+    @GetMapping("/qiniu/{bucket}/uptoken")
     public ResultData<QiniuUpTokenDTO> getToken(@PathVariable String bucket) {
         String upToken = qiniuConfig.getUpToken(bucket);
         return ResultData.ok(new QiniuUpTokenDTO(upToken));
     }
 
-    @PostMapping("/common/qiniu/uptoken")
+    @PostMapping("/qiniu/uptoken")
     public ResultData<QiniuUpTokenDTO> getTokenPost(@RequestParam(name = "bucket") String bucket) {
         String upToken = qiniuConfig.getUpToken(bucket);
         return ResultData.ok(new QiniuUpTokenDTO(upToken));

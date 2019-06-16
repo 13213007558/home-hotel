@@ -1,0 +1,22 @@
+package com.qiao.dto.response;
+
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
+public class RespRoomDTO {
+  private Long roomId;//房间id
+  private String roomNum;//房间号
+  private String roomName;//房间名称
+  private Long hotelId;//宾馆id
+  private String roomPassword;//房间密码
+  private Long isDelete;//是否删除
+
+
+}

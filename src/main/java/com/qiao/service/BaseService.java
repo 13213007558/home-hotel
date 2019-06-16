@@ -71,6 +71,22 @@ public class BaseService {
         return wrapper;
     }
 
+    public EntityWrapper<CustomImg> buildWrapper(Long customId) {
+        EntityWrapper<CustomImg> wrapper = new EntityWrapper();
+        //组装查询条件
+        wrapper.eq( "is_delete", 0)
+                .eq(!Objects.isNull(customId ), "custom_id", customId);
+        return wrapper;
+    }
+
+    public EntityWrapper<Room> buildRoomWrapper(Long hotelId) {
+        EntityWrapper<Room> wrapper = new EntityWrapper();
+        //组装查询条件
+        wrapper.eq( "is_delete", 0)
+                .eq(!Objects.isNull(hotelId ), "hotel_id", hotelId);
+        return wrapper;
+    }
+
 
 
 
