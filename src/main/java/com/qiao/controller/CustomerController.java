@@ -29,11 +29,25 @@ public class CustomerController {
      * @param phone
      * @return
      */
-    @RequestMapping(value = "/customer/msg",method = RequestMethod.POST)
+    @RequestMapping(value = "/customer/exist",method = RequestMethod.POST)
     public ResultData<List<RespCustomerExist>> msg(String phone,Long hotelId) {
         List<RespCustomerExist> msg = customerService.msg(new CustomerIndentityDTO(phone, hotelId));
         return ResultData.ok(msg);
     }
+    /**
+     * 根据customerId获取信息
+     * @param customId
+     * @return
+     */
+    @RequestMapping(value = "/customer/msg",method = RequestMethod.POST)
+    public ResultData<RespCustomDTO> msg(Long customId) {
+        RespCustomDTO detail = customerService.detail(customId);
+        return ResultData.ok(detail);
+    }
+
+
+
+
     /**
      * 用户上传身份证照片，获取房间号和密码
      * @param customerImgs

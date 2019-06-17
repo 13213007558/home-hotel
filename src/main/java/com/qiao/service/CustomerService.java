@@ -20,6 +20,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -47,6 +48,9 @@ public class CustomerService extends BaseService{
     private CustomerRepository customerRepository;
     @Autowired
     private HotelRepository hotelRepository;
+
+    @Value("${qiniu.url}")
+    private String qiniuUrl;
 
 
     /**
@@ -102,12 +106,14 @@ public class CustomerService extends BaseService{
         if(Objects.isNull(custom)){
             throw new BizException(ResultMsg.ERROR_Customer);
         }
-        if(CollectionUtils.isEmpty(customerImgs.getImgs())){
+        if(StringUtils.isEmpty(customerImgs.getImgs())){
             throw new BizException(ResultMsg.ERROR_REQUEST_INFO);
         }
         //添加图片
-        customerImgs.getImgs().forEach(key -> {
-            CustomImg img = new CustomImg(customerImgs.getCustomId(),key);
+        String[] split = customerImgs.getImgs().split(",");
+        ArrayList<String> imgs = new ArrayList<>(Arrays.asList(split));
+        imgs.forEach(key -> {
+            CustomImg img = new CustomImg(customerImgs.getCustomId(),qiniuUrl+key);
             customerImgRepository.insert(img);
         });
         //修改用户入住信息
@@ -170,6 +176,21 @@ public class CustomerService extends BaseService{
             return new ArrayList<>();
         }
         return customImgs.stream().map(CustomImg::getImg).collect(Collectors.toList());
+    }
+
+   /**
+     * 获取用户信息
+     * @param customId
+     * @return
+     */
+    public RespCustomDTO detail(Long customId){
+        Custom custom = customerRepository.selectById(customId);
+        if(Objects.isNull(custom)||custom.getIsDelete()){
+            throw new BizException(ResultMsg.ERROR_Customer_Not_Exist);
+        }
+        RespCustomDTO dto = new RespCustomDTO();
+        BeanUtils.copyProperties(custom, dto);
+        return dto;
     }
 
 

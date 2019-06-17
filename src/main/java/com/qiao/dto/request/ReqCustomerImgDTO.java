@@ -12,6 +12,6 @@ import java.util.List;
 public class ReqCustomerImgDTO {
   private Long customId;  //自增id
 
-  private List<String> imgs;//图片路径
+  private String imgs;//图片路径
 
 }
