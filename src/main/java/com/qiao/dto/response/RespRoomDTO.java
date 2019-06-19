@@ -16,7 +16,6 @@ public class RespRoomDTO {
   private String roomName;//房间名称
   private Long hotelId;//宾馆id
   private String roomPassword;//房间密码
-  private Long isDelete;//是否删除
 
 
 }

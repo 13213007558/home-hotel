@@ -23,7 +23,7 @@ public class Room  extends BaseEntity{
   private String roomName;//房间名称
   private Long hotelId;//宾馆id
   private String roomPassword;//房间密码
-  private Long isDelete;//是否删除
+  private Boolean isDelete=false;//是否删除
 
 
   @Override

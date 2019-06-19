@@ -4,6 +4,7 @@ package com.qiao.model;
 import com.baomidou.mybatisplus.annotations.TableId;
 import com.baomidou.mybatisplus.annotations.TableName;
 import com.baomidou.mybatisplus.enums.IdType;
+import com.qiao.dto.request.HotelReqDTO;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -26,6 +27,7 @@ public class Hotel  extends BaseEntity {
   private String phone; //手机号，联系方式
   private Boolean sendMsg=false; //是否发送短信
   private String msgModel;//短信模版
+  private Boolean status;  //状态
   private Boolean isDelete;  //是否删除
 
 
@@ -33,6 +35,7 @@ public class Hotel  extends BaseEntity {
   protected Serializable pkVal() {
     return this.hotelId;
   }
+
 
 
 

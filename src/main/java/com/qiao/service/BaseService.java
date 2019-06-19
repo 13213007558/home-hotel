@@ -86,6 +86,21 @@ public class BaseService {
                 .eq(!Objects.isNull(hotelId ), "hotel_id", hotelId);
         return wrapper;
     }
+    public EntityWrapper<Room> buildRoomWrapper(List<Long> hotelIds) {
+        EntityWrapper<Room> wrapper = new EntityWrapper();
+        //组装查询条件
+        wrapper.eq( "is_delete", 0)
+                .in(!Objects.isNull(hotelIds ), "hotel_id", hotelIds);
+        return wrapper;
+    }
+    public EntityWrapper<Room> buildRoomWrapper(Long hotelId,String roomNum) {
+        EntityWrapper<Room> wrapper = new EntityWrapper();
+        //组装查询条件
+        wrapper.eq( "is_delete", 0)
+                .eq(!Objects.isNull(hotelId ), "hotel_id", hotelId)
+                .eq(!Objects.isNull(roomNum ), "room_num", roomNum);
+        return wrapper;
+    }
 
 
 

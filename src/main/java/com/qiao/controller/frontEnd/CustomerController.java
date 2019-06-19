@@ -1,4 +1,4 @@
-package com.qiao.controller;
+package com.qiao.controller.frontEnd;
 
 import com.qiao.dto.ResultData;
 import com.qiao.dto.request.CustomerIndentityDTO;
@@ -19,6 +19,7 @@ import java.util.List;
  * Created by qiao
  */
 @RestController
+@RequestMapping("/front")
 public class CustomerController {
 
     @Autowired

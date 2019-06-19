@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.mapper.EntityWrapper;
 import com.qiao.dto.ResultData;
 import com.qiao.dto.ResultMsg;
 import com.qiao.dto.request.HotelUserSearchReqDTO;
+import com.qiao.dto.request.ReqChangePasswordDto;
 import com.qiao.dto.request.ReqLoginDTO;
 import com.qiao.dto.response.RespLoginDto;
 import com.qiao.exception.BizException;
@@ -13,6 +14,7 @@ import com.qiao.repository.HotelRepository;
 import com.qiao.repository.HotelUserRepository;
 import com.qiao.util.Constant;
 import com.qiao.util.JwtUtil;
+import com.qiao.util.MD5Util;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -69,5 +71,17 @@ public class LoginService extends BaseService{
         String token = jwtUtil.createToken(String.valueOf(user.getHotelUserId()), user.getUsername(), Constant.TOKEN_TTL);
         return token;
     }
+
+
+    public void changePassword(ReqChangePasswordDto msg, HotelUser user) {
+        Boolean right = user.checkPasswordRight(msg.getOldPassword());
+        if (right) {
+            user.changePassword(msg.getNewPassword());
+            hotelUserRepository.updateById(user);
+        }else {
+            throw new BizException(ResultMsg.ERROR_USER_PASSWORD_ERROR);
+        }
+    }
+
 
 }

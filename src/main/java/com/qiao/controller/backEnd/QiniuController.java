@@ -1,4 +1,4 @@
-package com.qiao.controller;
+package com.qiao.controller.backEnd;
 
 import com.qiao.config.QiniuConfig;
 import com.qiao.dto.QiniuUpTokenDTO;

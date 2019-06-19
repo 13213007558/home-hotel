@@ -1,11 +1,10 @@
-package com.qiao.controller;
+package com.qiao.controller.backEnd;
 
 import com.qiao.dto.ResultData;
 import com.qiao.dto.ResultMsg;
 import com.qiao.dto.request.CustomerRoomReqDTO;
 import com.qiao.dto.response.RespCustomDTO;
 import com.qiao.dto.response.RespHotelDTO;
-import com.qiao.dto.response.RespRoomDTO;
 import com.qiao.model.CustomImg;
 import com.qiao.model.HotelUser;
 import com.qiao.service.CustomerService;
@@ -28,7 +27,7 @@ import java.util.Objects;
  * Created by qiao
  */
 @RestController
-public class HotelController {
+public class CustomerController {
 
   @Autowired
   HotelService hotelService;
@@ -43,7 +42,7 @@ public class HotelController {
    * @param hotelId
    * @return
    */
-  @RequestMapping(value = "/hotel/customers", method = RequestMethod.POST)
+  @RequestMapping(value = "/customer/customers", method = RequestMethod.POST)
   public ResultData<List<RespCustomDTO>> customers(Long hotelId, String orderDate, HttpServletRequest request) {
 
     if (StringUtils.isEmpty(orderDate)) {
@@ -57,38 +56,16 @@ public class HotelController {
       HotelUser hotelUser = hotelService.getHotelUserByToken(request);
 
       List<Long> hotels = hotelService.getHotelIds(hotelUser.getHotelUserId());
-      customDTOS = hotelService.customers(hotels, orderDate);
+      customDTOS = customerService.customers(hotels, orderDate);
 
     } else {
-      customDTOS = hotelService.customers(hotelId, orderDate);
+      customDTOS = customerService.customers(hotelId, orderDate);
 
     }
     return ResultData.ok(customDTOS);
   }
 
-  /**
-   * 获取商铺信息
-   *
-   * @return
-   */
-  @RequestMapping(value = "/hotel/hotels", method = RequestMethod.POST)
-  public ResultData<List<RespHotelDTO>> hotels(HttpServletRequest request) {
-    List<RespHotelDTO> hotels = hotelService.getHotels(hotelService.getHotelUserByToken(request).getHotelUserId());
-    return ResultData.ok(hotels);
-  }
-  /**
-   * 获取商铺信息
-   *
-   * @return
-   */
-  @RequestMapping(value = "/hotel/rooms", method = RequestMethod.POST)
-  public ResultData<List<RespRoomDTO>> rooms(Long hotelId) {
-    if(Objects.isNull(hotelId)){
-      return new ResultData<>(ResultMsg.ERROR_REQUEST_INFO);
-    }
-    List<RespRoomDTO> rooms = roomService.rooms(hotelId);
-    return ResultData.ok(rooms);
-  }
+
 
   /**
    * 商家添加用户信息
@@ -96,9 +73,9 @@ public class HotelController {
    * @param customerRoom
    * @return
    */
-  @RequestMapping(value = "/hotel/add", method = RequestMethod.POST)
+  @RequestMapping(value = "/customer/add", method = RequestMethod.POST)
   public ResultData insert(@RequestBody CustomerRoomReqDTO customerRoom) {
-    hotelService.insert(customerRoom);
+    customerService.insert(customerRoom);
     return ResultData.OK;
   }
 
@@ -108,9 +85,9 @@ public class HotelController {
    * @param id
    * @return
    */
-  @RequestMapping(value = "/hotel/removeCustomer", method = RequestMethod.POST)
+  @RequestMapping(value = "/customer/removeCustomer", method = RequestMethod.POST)
   public ResultData removeCustomer(Long id) {
-    hotelService.removeCustomer(id);
+    customerService.removeCustomer(id);
     return ResultData.OK;
   }
 
@@ -120,9 +97,9 @@ public class HotelController {
    * @param customerRoom
    * @return
    */
-  @RequestMapping(value = "/hotel/update", method = RequestMethod.POST)
+  @RequestMapping(value = "/customer/update", method = RequestMethod.POST)
   public ResultData update(@RequestBody CustomerRoomReqDTO customerRoom) {
-    hotelService.update(customerRoom);
+    customerService.update(customerRoom);
     return ResultData.OK;
   }
   /**
@@ -131,7 +108,7 @@ public class HotelController {
    * @param customId
    * @return
    */
-  @RequestMapping(value = "/hotel/customerImgs", method = RequestMethod.POST)
+  @RequestMapping(value = "/customer/customerImgs", method = RequestMethod.POST)
   public ResultData<List<CustomImg>> customerImgs(Long customId) {
     if(Objects.isNull(customId)){
       return new ResultData<>(ResultMsg.ERROR_REQUEST_INFO);
