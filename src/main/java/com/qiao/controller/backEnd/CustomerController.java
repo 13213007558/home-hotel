@@ -45,9 +45,9 @@ public class CustomerController {
   @RequestMapping(value = "/customer/customers", method = RequestMethod.POST)
   public ResultData<List<RespCustomDTO>> customers(Long hotelId, String orderDate, HttpServletRequest request) {
 
-    if (StringUtils.isEmpty(orderDate)) {
-      orderDate = DateUtil.formatDate(new Date(), "yyyyMMdd");
-    }
+//    if (StringUtils.isEmpty(orderDate)) {
+//      orderDate = DateUtil.formatDate(new Date(), "yyyyMMdd");
+//    }
     List<RespCustomDTO> customDTOS = null;
 
 

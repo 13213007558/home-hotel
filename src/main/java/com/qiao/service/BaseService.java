@@ -51,11 +51,11 @@ public class BaseService {
     public EntityWrapper<Custom> buildWrapper(CustomerSearchReqDTO searchReqDTO) {
         EntityWrapper<Custom> wrapper = new EntityWrapper();
         //组装查询条件
-        wrapper.eq( "is_delete", 0)
-                .eq(searchReqDTO.getCustomerPhone() != null, "customer_phone", searchReqDTO.getCustomerPhone())
+        wrapper.eq( "is_delete", ((byte)0))
+                .eq(!StringUtils.isEmpty(searchReqDTO.getCustomerPhone()), "customer_phone", searchReqDTO.getCustomerPhone())
                 .eq(searchReqDTO.getHotelId() != null, "hotel_id", searchReqDTO.getHotelId())
-                .in(searchReqDTO.getHotelId() != null, "hotel_id", searchReqDTO.getHotelIds())
-                .eq(searchReqDTO.getOrderDate() != null, "order_date", searchReqDTO.getOrderDate())
+                .eq(searchReqDTO.getRoomId() != null, "room_id", searchReqDTO.getRoomId())
+                .eq(!StringUtils.isEmpty(searchReqDTO.getOrderDate() ), "order_date", searchReqDTO.getOrderDate())
                ;
         return wrapper;
     }

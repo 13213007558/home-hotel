@@ -14,6 +14,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -52,6 +53,11 @@ public class HotelService extends BaseService{
          }).collect(Collectors.toList());
     }
 
+    @Cacheable(value = { Constant.HOTEL}, key = "#hotelId")
+    public Hotel selectById(Long hotelId){
+      return  hotelRepository.selectById(hotelId);
+    }
+
 
   /**
      * 获取商铺id
@@ -68,14 +74,15 @@ public class HotelService extends BaseService{
     }
 
 
-    @CacheEvict(value = Constant.HOTELS, key = "#hotelUserId")
+
+    @Cacheable(value = { Constant.HOTELS}, key = "#hotelUserId")
     public List<Hotel> getHotelsByUserId(Long hotelUserId){
-      EntityWrapper<Hotel> wrapper = this.buildWrapper(new HotelSearchReqDTO(hotelUserId));
+        EntityWrapper<Hotel> wrapper = this.buildWrapper(new HotelSearchReqDTO(hotelUserId));
       List<Hotel> hotels = hotelRepository.selectList(wrapper);
       return hotels;
     }
 
-    @CacheEvict(value = Constant.HOTELS, key = "#dto.hotelUserId")
+    @CacheEvict(value = { Constant.HOTELS}, key = "#dto.hotelUserId")
     public void insert(HotelReqDTO dto){
       dto.setHotelId(null);
       Hotel hotel=new Hotel();
@@ -84,10 +91,12 @@ public class HotelService extends BaseService{
       hotelRepository.insert(hotel);
 
     }
-
-  @CacheEvict(value = Constant.HOTELS, key = "#dto.hotelUserId")
+  @Caching(evict = {
+      @CacheEvict(value = { Constant.HOTELS}, key = "#dto.hotelUserId"),
+      @CacheEvict(value = { Constant.HOTEL}, key = "#dto.hotelId")
+  })
   public void update(HotelReqDTO dto){
-      Hotel hotel = hotelRepository.selectById(dto.getHotelId());
+      Hotel hotel = this.selectById(dto.getHotelId());
       if(Objects.isNull(hotel)||hotel.getIsDelete()){
         throw new BizException(ResultMsg.ERROR_Hotel_NO_EXIST);
       }
@@ -100,10 +109,13 @@ public class HotelService extends BaseService{
       hotelRepository.updateById(hotel);
 
     }
-    @CacheEvict(value = Constant.HOTELS, key = "#hotelUserId")
+    @Caching(evict = {
+        @CacheEvict(value = { Constant.HOTELS}, key = "#dto.hotelUserId"),
+        @CacheEvict(value = { Constant.HOTEL}, key = "#dto.hotelId")
+    })
     public void delete(Long hotelId,Long hotelUserId){
 
-      Hotel hotel = hotelRepository.selectById(hotelId);
+      Hotel hotel = this.selectById(hotelId);
       if(Objects.isNull(hotel)||hotel.getIsDelete()){
         throw new BizException(ResultMsg.ERROR_Hotel_NO_EXIST);
       }

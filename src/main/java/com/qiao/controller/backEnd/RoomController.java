@@ -49,7 +49,7 @@ public class RoomController {
   @RequestMapping(value = "/room/rooms", method = RequestMethod.POST)
   public ResultData<List<RespRoomDTO>> rooms(Long hotelId,HttpServletRequest request) {
     List<RespRoomDTO> rooms= null;
-    if(Objects.isNull(hotelId)){
+    if(Objects.isNull(hotelId)||0==hotelId){
       List<Long> hotelIds = hotelService.getHotelIds(hotelService.getHotelUserByToken(request).getHotelUserId());
       rooms=roomService.rooms(hotelIds);
     }else{

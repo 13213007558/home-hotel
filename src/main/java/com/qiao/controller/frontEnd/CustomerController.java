@@ -18,7 +18,7 @@ import java.util.List;
 /**
  * Created by qiao
  */
-@RestController
+@RestController("frontCustomerController")
 @RequestMapping("/front")
 public class CustomerController {
 

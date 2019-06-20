@@ -3,8 +3,10 @@ package com.qiao.service;
 import com.baomidou.mybatisplus.mapper.EntityWrapper;
 import com.qiao.dto.ResultMsg;
 import com.qiao.dto.request.RoomReqDTO;
+import com.qiao.dto.response.RespHotelDTO;
 import com.qiao.dto.response.RespRoomDTO;
 import com.qiao.exception.BizException;
+import com.qiao.model.Hotel;
 import com.qiao.model.Room;
 import com.qiao.repository.RoomRepository;
 import com.qiao.util.Constant;
@@ -12,6 +14,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,6 +32,9 @@ public class RoomService extends BaseService{
 
     @Autowired
     private RoomRepository roomRepository;
+    @Autowired
+    HotelService hotelService;
+
 
     /**
      * 获取宾馆的房间
@@ -39,23 +45,23 @@ public class RoomService extends BaseService{
     public List<RespRoomDTO> rooms(Long hotelId) {
       EntityWrapper<Room> wrapper = this.buildRoomWrapper(hotelId);
       List<Room> rooms = roomRepository.selectList(wrapper);
-      if(Objects.isNull(rooms)){
-        return new ArrayList<>();
-      }
-      return rooms.stream().map(key->{
-        RespRoomDTO dto=new RespRoomDTO();
-        BeanUtils.copyProperties(key,dto);
-        return dto;
-      }).collect(Collectors.toList());
+      return getRespRoomDTOList(rooms);
+
     }
     public List<RespRoomDTO> rooms(List<Long> hotelIds) {
       EntityWrapper<Room> wrapper = this.buildRoomWrapper(hotelIds);
       List<Room> rooms = roomRepository.selectList(wrapper);
+      return getRespRoomDTOList(rooms);
+    }
+
+    private List<RespRoomDTO> getRespRoomDTOList(List<Room> rooms){
       if(Objects.isNull(rooms)){
         return new ArrayList<>();
       }
       return rooms.stream().map(key->{
         RespRoomDTO dto=new RespRoomDTO();
+        Hotel hotel = hotelService.selectById(key.getHotelId());
+        BeanUtils.copyProperties(hotel,dto);
         BeanUtils.copyProperties(key,dto);
         return dto;
       }).collect(Collectors.toList());

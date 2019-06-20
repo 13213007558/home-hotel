@@ -15,8 +15,9 @@ public class Constant {
     public static final String OPTIMUS_USER_INFO = "optimus:user:info";
     public static final String OPTIMUS_ROLE_URLS_STR = "optimus:role:urls_str";
 
-    public static final String HOTEL_ROOMS="hotel:rooms";
-    public static final String HOTELS="hotels";
+    public static final String HOTEL_ROOMS="hotel:rooms:";
+    public static final String HOTELS="hotels:";
+    public static final String HOTEL="hotel:";
 
 
     //    public static final Integer TOKEN_TTL = 10 * 60 * 1000;

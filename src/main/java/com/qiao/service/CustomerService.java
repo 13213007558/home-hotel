@@ -210,7 +210,7 @@ public class CustomerService extends BaseService{
         if (Objects.isNull(room) ) {
             throw new BizException(ResultMsg.ERROR_Room_NO_EXIST);
         }
-        CustomerSearchReqDTO search = new CustomerSearchReqDTO(customerRoom.getRoomId(), customerRoom.getOrderDate());
+        CustomerSearchReqDTO search = new CustomerSearchReqDTO(customerRoom.getOrderDate(),customerRoom.getRoomId());
         EntityWrapper<Custom> wrapper = this.buildWrapper(search);
         Integer count = customerRepository.selectCount(wrapper);
         if (!Objects.isNull(count) && count > 0 ){
@@ -222,6 +222,7 @@ public class CustomerService extends BaseService{
         custom.setCustomerName(customerRoom.getCustomerName());
         custom.setCustomerPhone(customerRoom.getCustomerPhone());
         custom.setOrderDate(customerRoom.getOrderDate());
+        custom.setInTime(null);
         custom.setCreatedOn(new Date());
         customerRepository.insert(custom);
     }
@@ -238,11 +239,22 @@ public class CustomerService extends BaseService{
         if(custom.getIsIn()){
             throw new BizException(ResultMsg.ERROR_Customer_IN);
         }
-        Room room = roomRepository.selectById(customerRoom.getRoomId());
-        if(Objects.isNull(room)){
-            throw new BizException(ResultMsg.ERROR_Room_NO_EXIST);
+        if(!customerRoom.getRoomId().equals(custom.getRoomId())){
+
+            Room room = roomRepository.selectById(customerRoom.getRoomId());
+            if(Objects.isNull(room)){
+                throw new BizException(ResultMsg.ERROR_Room_NO_EXIST);
+            }
+            CustomerSearchReqDTO search = new CustomerSearchReqDTO(customerRoom.getOrderDate(),customerRoom.getRoomId());
+            EntityWrapper<Custom> wrapper = this.buildWrapper(search);
+            Integer count = customerRepository.selectCount(wrapper);
+            if (!Objects.isNull(count) && count > 0 ){
+                throw new BizException(ResultMsg.ERROR_Room_In);
+            }
+            custom.setRoom(room);
         }
-        custom.setRoom(room);
+
+
         custom.setRoomPassword(customerRoom.getRoomPassword());
         custom.setCustomerName(customerRoom.getCustomerName());
         custom.setCustomerPhone(customerRoom.getCustomerPhone());
@@ -287,10 +299,14 @@ public class CustomerService extends BaseService{
      */
     public List<RespCustomDTO> customers(List<Long> hotelIds,String orderDate){
         EntityWrapper<Custom> wrapper = this.buildWrapper(new CustomerSearchReqDTO(hotelIds, orderDate));
+        wrapper.orderBy("order_date",false);
+        wrapper.orderBy("room_num");
+
         return customers(wrapper);
     }
 
     private List<RespCustomDTO> customers(EntityWrapper<Custom> wrapper){
+        wrapper.orderBy("order_date",false);
         wrapper.orderBy("room_num");
         List<Custom> customs = customerRepository.selectList(wrapper);
         if(CollectionUtils.isEmpty(customs)){
