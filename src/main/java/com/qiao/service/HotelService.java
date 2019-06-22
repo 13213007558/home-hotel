@@ -10,6 +10,7 @@ import com.qiao.model.BaseEntity;
 import com.qiao.model.Hotel;
 import com.qiao.repository.HotelRepository;
 import com.qiao.util.Constant;
+import com.qiao.util.MD5Util;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
@@ -58,6 +59,18 @@ public class HotelService extends BaseService{
       return  hotelRepository.selectById(hotelId);
     }
 
+    public RespHotelDTO selectByToken(String token){
+      EntityWrapper<Hotel> wrapper = this.buildWrapper(new HotelSearchReqDTO(token));
+      List<Hotel> hotels = hotelRepository.selectList(wrapper);
+      if(CollectionUtils.isEmpty(hotels)){
+        throw new BizException(ResultMsg.ERROR_Hotel_NO_EXIST);
+      }
+      RespHotelDTO dto=new RespHotelDTO();
+      BeanUtils.copyProperties(hotels.get(0),dto);
+      return dto;
+
+    }
+
 
   /**
      * 获取商铺id
@@ -89,6 +102,9 @@ public class HotelService extends BaseService{
       BeanUtils.copyProperties(dto,hotel);
       hotel.setCreatedOn(new Date());
       hotelRepository.insert(hotel);
+      String hotelToken = MD5Util.createHotelToken(hotel.getHotelId());
+      hotel.setToken(hotelToken);
+      hotel.updateById();
 
     }
   @Caching(evict = {

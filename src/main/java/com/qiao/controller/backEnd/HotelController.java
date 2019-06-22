@@ -9,19 +9,22 @@ import com.qiao.dto.response.RespCustomDTO;
 import com.qiao.dto.response.RespHotelDTO;
 import com.qiao.dto.response.RespRoomDTO;
 import com.qiao.model.CustomImg;
+import com.qiao.model.Hotel;
 import com.qiao.model.HotelUser;
 import com.qiao.service.CustomerService;
 import com.qiao.service.HotelService;
 import com.qiao.service.RoomService;
-import com.qiao.util.DateUtil;
+import com.qiao.util.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.StringUtils;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import javax.imageio.ImageIO;
 import javax.servlet.http.HttpServletRequest;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.util.Base64;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -39,6 +42,9 @@ public class HotelController {
   @Autowired
   CustomerService customerService;
 
+  @Autowired
+  private QrCodeConfig qrCodeConfig;
+
 
 
   /**
@@ -53,7 +59,7 @@ public class HotelController {
   }
 
   /**
-   * 添加房间
+   * 添加宾馆
    *
    * @return
    */
@@ -65,7 +71,7 @@ public class HotelController {
   }
 
   /**
-   * 修改房间
+   * 修改宾馆
    *
    * @return
    */
@@ -75,6 +81,41 @@ public class HotelController {
 
     hotelService.update(dto);
     return ResultData.OK;
+  }
+
+
+  /**
+   * 车贴生成
+   *
+   * @param id
+   * @return
+   */
+  @GetMapping("/hotel/{id}/sticker")
+  public ResultData<String> sticker(@PathVariable Long  id) throws IOException {
+
+    Hotel hotel = hotelService.selectById(id);
+    if(Objects.isNull(hotel)||hotel.getIsDelete()){
+      return new ResultData<>(ResultMsg.ERROR_Hotel_NO_EXIST);
+    }
+
+    String token = hotel.getToken();
+    if(StringUtils.isEmpty(token)){
+      token = MD5Util.createHotelToken(hotel.getHotelId());
+      hotel.setToken(token);
+      hotel.updateById();
+    }
+     String hotelTokenOne = MD5Util.getHotelTokenOne(token);
+     String hotelTokenTwo = MD5Util.getHotelTokenTwo(token);
+
+    BufferedImage qrcode = new QrCodeGenerator(qrCodeConfig)
+        .setContent(QrConfig.QR_CONTENT.replace("{id1}", hotelTokenOne).replace("{id2}", hotelTokenTwo))
+        .setLabel( hotel.getHotelName())
+        .build();
+    try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+      ImageIO.write(qrcode, "jpg", out);
+      String base64String = Base64.getEncoder().encodeToString(out.toByteArray());
+      return new ResultData<>(ResultData.OK_CODE, "success", "data:img/jpg;base64," + base64String);
+    }
   }
 
 }

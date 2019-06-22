@@ -17,9 +17,14 @@ public class HotelSearchReqDTO implements Serializable {
 //    private String adress;  //宾馆地址
 //    private String icon;  //宾馆图标
 //    private String phone; //手机号，联系方式
+    private String token;
+
 
     public HotelSearchReqDTO(Long hotelUserId){
         this.hotelUserId=hotelUserId;
+    }
+    public HotelSearchReqDTO(String token){
+        this.token=token;
     }
 
 

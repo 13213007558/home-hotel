@@ -59,7 +59,7 @@ public class JwtUtil {
             claims = Jwts.parser().setSigningKey(DatatypeConverter.parseBase64Binary(secretKey))
                     .parseClaimsJws(token).getBody();
         } catch (ExpiredJwtException | SignatureException e) {
-            throw e;
+            throw new BizException(ResultMsg.ERROR_Login);
         }
         if(claims == null){
             throw new BizException(ResultMsg.ERROR_USER_EXIST);

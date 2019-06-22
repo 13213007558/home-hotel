@@ -27,6 +27,7 @@ public class Hotel  extends BaseEntity {
   private String phone; //手机号，联系方式
   private Boolean sendMsg=false; //是否发送短信
   private String msgModel;//短信模版
+  private String token;
   private Boolean status;  //状态
   private Boolean isDelete;  //是否删除
 

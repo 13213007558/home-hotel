@@ -1,8 +1,8 @@
 package com.qiao.util;
 
-
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.Date;
 
 /**
  * Created by wangLinLin on 2017/11/18.
@@ -34,4 +34,29 @@ public class MD5Util
 
 		return strOutput;
 	}
+
+
+	public static String createHotelToken(Long hotelId){
+		String current=Long.toString(new Date().getTime());
+		String r=current.replace("1","qqq").replace("0",Long.toString(hotelId));
+		return encryptMD5(r);
+
+	}
+
+	public static String getHotelTokenOne(String token){
+		return token.substring(0, 12);
+
+	}
+
+	public static String getHotelTokenTwo(String token){
+		return token.substring(12);
+
+	}
+
+
+
+
+
+
+
 }

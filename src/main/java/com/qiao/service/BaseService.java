@@ -45,6 +45,7 @@ public class BaseService {
         wrapper.eq( "is_delete", 0)
                 .eq(searchReqDTO.getHotelUserId() != null, "hotel_user_id", searchReqDTO.getHotelUserId())
                 .eq(searchReqDTO.getHotelId() != null, "hotel_id", searchReqDTO.getHotelId())
+                .eq(searchReqDTO.getToken() != null, "token", searchReqDTO.getToken())
                ;
         return wrapper;
     }
