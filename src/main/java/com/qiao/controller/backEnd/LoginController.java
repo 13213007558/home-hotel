@@ -1,13 +1,12 @@
 package com.qiao.controller.backEnd;
 
 import com.qiao.dto.ResultData;
-import com.qiao.dto.ResultMsg;
 import com.qiao.dto.request.ReqChangePasswordDto;
 import com.qiao.dto.request.ReqLoginDTO;
-import com.qiao.dto.response.RespHotelDTO;
 import com.qiao.dto.response.RespLoginDto;
 import com.qiao.model.HotelUser;
 import com.qiao.service.LoginService;
+import com.qiao.util.Constant;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -30,9 +29,9 @@ public class LoginController {
      * @param msg
      * @return
      */
-    @RequestMapping(value = "/hotel/login",method = RequestMethod.POST)
-    public ResultData<RespLoginDto> login(@RequestBody ReqLoginDTO msg) {
-        RespLoginDto login = loginService.login(msg);
+    @RequestMapping(value = "/login",method = RequestMethod.POST)
+    public ResultData login(@RequestBody ReqLoginDTO msg) {
+        String login = loginService.login(msg);
         return ResultData.ok(login);
     }
 
@@ -43,9 +42,20 @@ public class LoginController {
      */
     @RequestMapping(value = "/changePassword" ,method = RequestMethod.POST)
     public ResultData changePassword(@RequestBody ReqChangePasswordDto msg, HttpServletRequest request) {
-        HotelUser user = loginService.getHotelUserByToken(request);
+        HotelUser user =(HotelUser) request.getAttribute(Constant.USER);
         loginService.changePassword(msg,user);
         return ResultData.OK;
+    }
+    /**
+     * 获取用户信息
+     * @return
+     */
+    @RequestMapping(value = "/msg" ,method = RequestMethod.POST)
+    public ResultData<RespLoginDto> msg(HttpServletRequest request) {
+        HotelUser user =(HotelUser) request.getAttribute(Constant.USER);
+        RespLoginDto resp=new RespLoginDto();
+        BeanUtils.copyProperties(user,resp);
+        return ResultData.ok(resp);
     }
 
 }

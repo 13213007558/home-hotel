@@ -62,7 +62,7 @@ public class JwtUtil {
             throw new BizException(ResultMsg.ERROR_Login);
         }
         if(claims == null){
-            throw new BizException(ResultMsg.ERROR_USER_EXIST);
+            throw new BizException(ResultMsg.ERROR_Login);
         }
         return claims;
     }

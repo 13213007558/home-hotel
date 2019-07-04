@@ -54,7 +54,7 @@ public class HotelController {
    */
   @RequestMapping(value = "/hotel/hotels", method = RequestMethod.POST)
   public ResultData<List<RespHotelDTO>> hotels(HttpServletRequest request) {
-    List<RespHotelDTO> hotels = hotelService.getHotels(hotelService.getHotelUserByToken(request).getHotelUserId());
+    List<RespHotelDTO> hotels = hotelService.getHotels(((HotelUser) request.getAttribute(Constant.USER)).getHotelUserId());
     return ResultData.ok(hotels);
   }
 
@@ -65,7 +65,7 @@ public class HotelController {
    */
   @RequestMapping(value = "/hotel/add", method = RequestMethod.POST)
   public ResultData insert(@RequestBody HotelReqDTO dto,HttpServletRequest request) {
-    dto.setHotelUserId(hotelService.getHotelUserByToken(request).getHotelUserId());
+    dto.setHotelUserId(((HotelUser) request.getAttribute(Constant.USER)).getHotelUserId());
     hotelService.insert(dto);
     return ResultData.OK;
   }
@@ -77,7 +77,7 @@ public class HotelController {
    */
   @RequestMapping(value = "/hotel/update", method = RequestMethod.POST)
   public ResultData update(@RequestBody HotelReqDTO dto,HttpServletRequest request) {
-    dto.setHotelUserId(hotelService.getHotelUserByToken(request).getHotelUserId());
+    dto.setHotelUserId(((HotelUser) request.getAttribute(Constant.USER)).getHotelUserId());
 
     hotelService.update(dto);
     return ResultData.OK;

@@ -12,6 +12,7 @@ import com.qiao.model.HotelUser;
 import com.qiao.service.CustomerService;
 import com.qiao.service.HotelService;
 import com.qiao.service.RoomService;
+import com.qiao.util.Constant;
 import com.qiao.util.DateUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.StringUtils;
@@ -50,7 +51,7 @@ public class RoomController {
   public ResultData<List<RespRoomDTO>> rooms(Long hotelId,HttpServletRequest request) {
     List<RespRoomDTO> rooms= null;
     if(Objects.isNull(hotelId)||0==hotelId){
-      List<Long> hotelIds = hotelService.getHotelIds(hotelService.getHotelUserByToken(request).getHotelUserId());
+      List<Long> hotelIds = hotelService.getHotelIds(((HotelUser) request.getAttribute(Constant.USER)).getHotelUserId());
       rooms=roomService.rooms(hotelIds);
     }else{
 

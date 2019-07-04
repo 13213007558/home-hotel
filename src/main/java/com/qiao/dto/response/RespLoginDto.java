@@ -1,10 +1,11 @@
 package com.qiao.dto.response;
 
 
-import com.qiao.model.HotelUser;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.io.Serializable;
 
 /**
  * qiao
@@ -12,7 +13,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class RespLoginDto {
+public class RespLoginDto implements Serializable {
     private Long hotelUserId;//宾馆管理员id
     private String username;  //登录号
 
@@ -23,7 +24,6 @@ public class RespLoginDto {
     private Boolean statusCode;  //状态码：1=正常，0=禁止登录
     private Boolean isDelete;//是否删除
 
-    private String accessToken;
 
 
 }

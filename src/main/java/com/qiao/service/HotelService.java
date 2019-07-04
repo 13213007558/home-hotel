@@ -54,7 +54,7 @@ public class HotelService extends BaseService{
          }).collect(Collectors.toList());
     }
 
-    @Cacheable(value = { Constant.HOTEL}, key = "#hotelId")
+    @Cacheable(value =  Constant.HOTEL, key = "#hotelId")
     public Hotel selectById(Long hotelId){
       return  hotelRepository.selectById(hotelId);
     }
@@ -63,7 +63,7 @@ public class HotelService extends BaseService{
       EntityWrapper<Hotel> wrapper = this.buildWrapper(new HotelSearchReqDTO(token));
       List<Hotel> hotels = hotelRepository.selectList(wrapper);
       if(CollectionUtils.isEmpty(hotels)){
-        throw new BizException(ResultMsg.ERROR_Hotel_NO_EXIST);
+        throw new BizException(ResultMsg.ERROR_TOKEN);
       }
       RespHotelDTO dto=new RespHotelDTO();
       BeanUtils.copyProperties(hotels.get(0),dto);
@@ -88,14 +88,14 @@ public class HotelService extends BaseService{
 
 
 
-    @Cacheable(value = { Constant.HOTELS}, key = "#hotelUserId")
+    @Cacheable(value = Constant.HOTELS, key = "#hotelUserId")
     public List<Hotel> getHotelsByUserId(Long hotelUserId){
         EntityWrapper<Hotel> wrapper = this.buildWrapper(new HotelSearchReqDTO(hotelUserId));
       List<Hotel> hotels = hotelRepository.selectList(wrapper);
       return hotels;
     }
 
-    @CacheEvict(value = { Constant.HOTELS}, key = "#dto.hotelUserId")
+    @CacheEvict(value = Constant.HOTELS, key = "#dto.hotelUserId")
     public void insert(HotelReqDTO dto){
       dto.setHotelId(null);
       Hotel hotel=new Hotel();
@@ -108,8 +108,8 @@ public class HotelService extends BaseService{
 
     }
   @Caching(evict = {
-      @CacheEvict(value = { Constant.HOTELS}, key = "#dto.hotelUserId"),
-      @CacheEvict(value = { Constant.HOTEL}, key = "#dto.hotelId")
+      @CacheEvict(value = Constant.HOTELS, key = "#dto.hotelUserId"),
+      @CacheEvict(value = Constant.HOTEL, key = "#dto.hotelId")
   })
   public void update(HotelReqDTO dto){
       Hotel hotel = this.selectById(dto.getHotelId());
@@ -126,8 +126,8 @@ public class HotelService extends BaseService{
 
     }
     @Caching(evict = {
-        @CacheEvict(value = { Constant.HOTELS}, key = "#dto.hotelUserId"),
-        @CacheEvict(value = { Constant.HOTEL}, key = "#dto.hotelId")
+        @CacheEvict(value = Constant.HOTELS, key = "#dto.hotelUserId"),
+        @CacheEvict(value =  Constant.HOTEL, key = "#dto.hotelId")
     })
     public void delete(Long hotelId,Long hotelUserId){
 

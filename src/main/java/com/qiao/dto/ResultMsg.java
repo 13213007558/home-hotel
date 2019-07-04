@@ -22,6 +22,7 @@ public enum ResultMsg {
 	ERROR_Room_NO_EXIST("100008","房间不存在" ),
 	ERROR_DELETE_ERROR("100009","没有该操作权限" ),
 	ERROR_Room_Num_EXIST("100010","房间号已存在" ),
+	ERROR_TOKEN("100011","二维码不正确，请联系商家更新二维码" ),
 	ERROR_In_Time("200009","不在入住时间，请拨打电话%$%咨询详情" ),
 	ERROR_Customer_In("200010","未获取到入住信息，如有疑问，请拨打电话%$%咨询详情" ),
 	ERROR_Customer("200011","您的信息不存在，请联系民宿" ),

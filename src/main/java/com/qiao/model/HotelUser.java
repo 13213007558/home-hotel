@@ -17,7 +17,7 @@ import java.util.UUID;
 @TableName("hotel_user")
 @Data
 @ToString
-public class HotelUser  extends BaseEntity {
+public class HotelUser  extends BaseEntity implements Serializable{
   @TableId(type = IdType.AUTO)
   private Long hotelUserId;//宾馆管理员id
   private String username;  //登录号

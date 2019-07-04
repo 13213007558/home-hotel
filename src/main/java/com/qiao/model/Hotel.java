@@ -17,7 +17,7 @@ import java.io.Serializable;
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
-public class Hotel  extends BaseEntity {
+public class Hotel  extends BaseEntity implements Serializable{
   @TableId(type = IdType.AUTO)
   private Long hotelId;//宾馆id 自增id
   private String hotelName; //宾馆名称

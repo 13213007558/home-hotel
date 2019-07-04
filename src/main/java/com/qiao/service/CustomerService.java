@@ -239,7 +239,7 @@ public class CustomerService extends BaseService{
         if(custom.getIsIn()){
             throw new BizException(ResultMsg.ERROR_Customer_IN);
         }
-        if(!customerRoom.getRoomId().equals(custom.getRoomId())){
+        if(!customerRoom.getRoomId().equals(custom.getRoomId())||!customerRoom.getOrderDate().equals(custom.getOrderDate())){
 
             Room room = roomRepository.selectById(customerRoom.getRoomId());
             if(Objects.isNull(room)){

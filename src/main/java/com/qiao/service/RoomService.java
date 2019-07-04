@@ -3,7 +3,6 @@ package com.qiao.service;
 import com.baomidou.mybatisplus.mapper.EntityWrapper;
 import com.qiao.dto.ResultMsg;
 import com.qiao.dto.request.RoomReqDTO;
-import com.qiao.dto.response.RespHotelDTO;
 import com.qiao.dto.response.RespRoomDTO;
 import com.qiao.exception.BizException;
 import com.qiao.model.Hotel;
@@ -14,7 +13,6 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
-import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

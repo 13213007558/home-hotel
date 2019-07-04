@@ -35,8 +35,6 @@ import java.util.Objects;
 @Service
 public class BaseService {
 
-    @Autowired
-    public JwtUtil jwtUtil;
 
 
     public EntityWrapper<Hotel> buildWrapper(HotelSearchReqDTO searchReqDTO) {
@@ -106,22 +104,5 @@ public class BaseService {
 
 
 
-    /**
-     * 根据token获取用户信息
-     * @return
-     */
-    public HotelUser getHotelUserByToken(HttpServletRequest request) {
-        String accessToken = request.getHeader("accessToken");
-        if(StringUtils.isBlank(accessToken)){
-            throw new BizException(ResultMsg.ERROR_Login);
-        }
-        Claims claims = jwtUtil.parseToken(accessToken);
-        BaseEntity baseEntity = new HotelUser().selectById(Long.valueOf(claims.getId()));
-        if(!Objects.isNull(baseEntity)){
-            return (HotelUser)baseEntity;
-        }
-        throw new BizException(ResultMsg.ERROR_Login);
-
-    }
 
 }

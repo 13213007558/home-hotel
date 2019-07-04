@@ -1,21 +1,15 @@
 package com.qiao.service;
 
 import com.baomidou.mybatisplus.mapper.EntityWrapper;
-import com.qiao.dto.ResultData;
 import com.qiao.dto.ResultMsg;
 import com.qiao.dto.request.HotelUserSearchReqDTO;
 import com.qiao.dto.request.ReqChangePasswordDto;
 import com.qiao.dto.request.ReqLoginDTO;
-import com.qiao.dto.response.RespLoginDto;
 import com.qiao.exception.BizException;
-import com.qiao.model.Hotel;
 import com.qiao.model.HotelUser;
-import com.qiao.repository.HotelRepository;
 import com.qiao.repository.HotelUserRepository;
 import com.qiao.util.Constant;
 import com.qiao.util.JwtUtil;
-import com.qiao.util.MD5Util;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,6 +26,8 @@ public class LoginService extends BaseService{
 
     @Autowired
     private HotelUserRepository hotelUserRepository;
+    @Autowired
+    public JwtUtil jwtUtil;
 
 
 
@@ -40,7 +36,7 @@ public class LoginService extends BaseService{
      * @param msg
      * @return
      */
-    public RespLoginDto login(ReqLoginDTO msg) {
+    public String login(ReqLoginDTO msg) {
         //用户是否存在
         EntityWrapper<HotelUser> wrapper = buildWrapper(new HotelUserSearchReqDTO(msg.getUsername()));
         List<HotelUser> users = hotelUserRepository.selectList(wrapper);
@@ -59,12 +55,7 @@ public class LoginService extends BaseService{
         }
 
         //获取token
-        String token = getTheJJWTToken(user);
-        RespLoginDto respLoginDto = new RespLoginDto();
-        BeanUtils.copyProperties(user,respLoginDto);
-        respLoginDto.setAccessToken(token);
-
-        return respLoginDto;
+        return getTheJJWTToken(user);
     }
 
     private String getTheJJWTToken(HotelUser user) {
