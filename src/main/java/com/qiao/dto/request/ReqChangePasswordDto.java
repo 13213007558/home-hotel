@@ -5,13 +5,9 @@ package com.qiao.dto.request;
  */
 public class ReqChangePasswordDto {
 
-    private Long userId;
     private String oldPassword;
     private String newPassword;
 
-    public Long getUserId() {
-        return userId;
-    }
 
     public String getOldPassword() {
         return oldPassword;
